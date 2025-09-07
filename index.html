@@ -1,11 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        .container {
+            background-color: rgb(90, 216, 225);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .text-center {
+            text-align: center;
+            padding: 5px;
+        }
+
+        .food-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .food-cards {
+            background-color: white;
+            width: 220px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .food-cards:hover {
+            transform: scale(1.05);
+        }
+
+        .food-cards img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .food-cards button {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border: none;
+            background-color: crimson;
+            color: white;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .food-cards button:hover {
+            background-color: darkred;
+        }
+    </style>
 </head>
-<body>
-    
+
+<body class="container">
+    <h1 class="text-center">Food Cards</h1>
+    <div class="food-container" id="card-list"></div>
+
+    <script>
+        const cards = [
+            {
+              name: "Gulabjamun",
+              img: "https://i.pinimg.com/736x/41/77/92/4177920dbd75f39879704d84f9458473.jpg", 
+              desc: "Soft and sweet fried dumplings soaked in sugar syrup."
+            },
+            { name: "Rasgulla",
+              img: "https://i.pinimg.com/1200x/9b/d4/fd/9bd4fd286415c923260fef6d32d1de98.jpg",
+              desc: "Spongy white balls made from chenna soaked in sugar syrup." 
+            },
+            { name: "Rasmalai",
+              img: "https://i.pinimg.com/736x/55/db/1a/55db1a69d47ec709e66ba03accbea0ce.jpg",
+              desc: "Flattened balls soaked thickened milk saffron and cardamom." 
+            },
+            { name: "Ice Cream",
+              img: "https://i.pinimg.com/736x/4f/da/0e/4fda0e3c8a8d2d90e7747265c31b6814.jpg", 
+              desc: "A frozen sweet dessert loved by all ages."
+            }
+        ];
+
+        const foodList = document.getElementById("card-list");
+
+        for (let i = 0; i < cards.length; i++) {
+            foodList.innerHTML += `
+        <div class="food-cards">
+          <img src="${cards[i].img}" alt="${cards[i].name}">
+          <h2>${cards[i].name}</h2>
+          <p>${cards[i].desc}</p>
+          <button>Order Now</button>
+        </div>
+      `;
+        }
+    </script>
+
 </body>
+
 </html>
